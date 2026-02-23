@@ -60,6 +60,7 @@ const cancelRequestBtn = document.getElementById("cancelRequestBtn");
 
 let mode = "login";
 let selectedService = "";
+let currentUserEmail = "";
 
 const getUsers = () => {
   const raw = localStorage.getItem(STORAGE_USERS_KEY);
@@ -80,7 +81,9 @@ const saveOrders = (orders) => {
 };
 
 const renderOrders = () => {
-  const orders = getOrders().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const orders = getOrders()
+    .filter((order) => order.ownerEmail && order.ownerEmail === currentUserEmail)
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   ordersList.innerHTML = "";
 
   if (orders.length === 0) {
@@ -94,15 +97,37 @@ const renderOrders = () => {
   orders.forEach((order) => {
     const li = document.createElement("li");
     li.className = "order-item";
-    li.innerHTML = `
-      <strong>${order.id} · ${order.service}</strong>
-      <span>Cliente: ${order.customerName} · Tel: ${order.phoneNumber}</span>
-      <span>Dirección: ${order.address}</span>
-      <span>Producto: ${order.product} · Falla: ${order.failure}</span>
-      <span>${order.optionLabel}: ${order.optionValue}</span>
-      <span>Urgencia: ${order.urgency} · Fecha: ${order.scheduleDate}</span>
-      <small>${new Date(order.createdAt).toLocaleString("es-DO")}</small>
-    `;
+
+    const title = document.createElement("strong");
+    title.textContent = `${order.id} · ${order.service}`;
+
+    const customerLine = document.createElement("span");
+    customerLine.textContent = `Cliente: ${order.customerName} · Tel: ${order.phoneNumber}`;
+
+    const addressLine = document.createElement("span");
+    addressLine.textContent = `Dirección: ${order.address}`;
+
+    const productLine = document.createElement("span");
+    productLine.textContent = `Producto: ${order.product} · Falla: ${order.failure}`;
+
+    const detailLine = document.createElement("span");
+    detailLine.textContent = `${order.optionLabel}: ${order.optionValue}`;
+
+    const urgencyLine = document.createElement("span");
+    urgencyLine.textContent = `Urgencia: ${order.urgency} · Fecha: ${order.scheduleDate}`;
+
+    const createdAtLine = document.createElement("small");
+    createdAtLine.textContent = new Date(order.createdAt).toLocaleString("es-DO");
+
+    li.append(
+      title,
+      customerLine,
+      addressLine,
+      productLine,
+      detailLine,
+      urgencyLine,
+      createdAtLine,
+    );
     ordersList.append(li);
   });
 };
@@ -114,6 +139,7 @@ const showHome = () => {
 };
 
 const showAuth = () => {
+  currentUserEmail = "";
   homeView.classList.add("hidden");
   authView.classList.remove("hidden");
   authForm.reset();
@@ -192,6 +218,7 @@ const createOrder = ({
     urgency: urgencyValue,
     scheduleDate: date,
     notes: notesValue,
+    ownerEmail: currentUserEmail,
     createdAt: new Date().toISOString(),
   });
 
@@ -221,6 +248,7 @@ if (authForm && switchModeBtn && logoutBtn && servicesGrid && ordersList && requ
 
       users.push({ email, password });
       saveUsers(users);
+      currentUserEmail = email;
       showHome();
       return;
     }
@@ -230,6 +258,7 @@ if (authForm && switchModeBtn && logoutBtn && servicesGrid && ordersList && requ
       return;
     }
 
+    currentUserEmail = email;
     showHome();
   });
 
