@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DomestiGo | Inicio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="authView" class="login-page" aria-label="Acceso DomestiGo">
+        <section class="brand" aria-label="Marca DomestiGo">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" role="img">
+              <path d="M60 560V260L320 60L580 260V560H455" fill="none" stroke="#07418e" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M245 246A122 122 0 1 0 395 246" fill="none" stroke="#11b092" stroke-width="44" stroke-linecap="round" />
+              <line x1="320" y1="186" x2="320" y2="296" stroke="#11b092" stroke-width="44" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h1>DomestiGo</h1>
+        </section>
+
+        <section class="login-card" aria-label="Formulario de acceso">
+          <h2 id="authTitle">Iniciar sesión</h2>
+          <form id="authForm">
+            <label class="sr-only" for="email">Correo electrónico</label>
+            <input id="email" type="email" placeholder="Correo electrónico" autocomplete="email" required />
+            <label class="sr-only" for="password">Contraseña</label>
+            <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password" required />
+            <button id="authSubmit" type="submit">Iniciar</button>
+          </form>
+          <p id="authSwitchText" class="signup-text">
+            Regístrate aquí <button id="switchModeBtn" class="text-link" type="button">si no tienes cuenta</button>
+          </p>
+        </section>
+      </section>
+
+      <section id="homeView" class="home-view hidden" aria-label="Panel principal">
+        <header class="home-header">
+          <h2>Servicios principales</h2>
+          <p>Solicita un servicio y generaremos tu orden automáticamente.</p>
+        </header>
+
+        <section id="servicesGrid" class="services-grid" aria-label="Servicios">
+          <article class="service-card" data-service="Reparación de electrodomésticos"><h3>🔧 Reparación de electrodomésticos</h3><button class="request-btn" type="button">Solicitar servicio</button></article>
+          <article class="service-card" data-service="Plomería"><h3>🚰 Plomería</h3><button class="request-btn" type="button">Solicitar servicio</button></article>
+          <article class="service-card" data-service="Eléctrico"><h3>⚡ Eléctrico</h3><button class="request-btn" type="button">Solicitar servicio</button></article>
+          <article class="service-card" data-service="Pintura"><h3>🧴 Pintura</h3><button class="request-btn" type="button">Solicitar servicio</button></article>
+          <article class="service-card" data-service="Mecánica"><h3>🛠️ Mecánica</h3><button class="request-btn" type="button">Solicitar servicio</button></article>
+          <article class="service-card" data-service="Envío de paquetes"><h3>📦 Envío de paquetes</h3><button class="request-btn" type="button">Solicitar servicio</button></article>
+          <article class="service-card" data-service="Limpieza"><h3>🧹 Limpieza</h3><button class="request-btn" type="button">Solicitar servicio</button></article>
+        </section>
+
+        <section id="requestPanel" class="request-panel hidden" aria-label="Opciones de solicitud">
+          <h3 id="requestTitle">Configurar servicio</h3>
+          <form id="requestForm" class="request-form">
+            <div id="serviceOptions" class="service-options"></div>
+            <label for="customerName">Nombre</label>
+            <input id="customerName" type="text" placeholder="Nombre completo" required />
+            <label for="phoneNumber">Número de teléfono</label>
+            <input id="phoneNumber" type="tel" placeholder="Ej: 8091234567" required />
+            <label for="address">Dirección</label>
+            <input id="address" type="text" placeholder="Dirección del servicio" required />
+            <label for="product">Producto</label>
+            <input id="product" type="text" placeholder="Equipo o producto" required />
+            <label for="failure">Falla</label>
+            <textarea id="failure" rows="2" placeholder="Describe la falla" required></textarea>
+            <label for="scheduleDate">Fecha sugerida</label>
+            <input id="scheduleDate" type="date" required />
+            <label for="urgency">Urgencia</label>
+            <select id="urgency" required>
+              <option value="">Selecciona urgencia</option>
+              <option>Normal (24-48h)</option>
+              <option>Prioritario (hoy)</option>
+              <option>Programado</option>
+            </select>
+            <label for="notes">Notas adicionales</label>
+            <textarea id="notes" rows="3" placeholder="Detalles para el técnico"></textarea>
+            <div class="request-actions">
+              <button id="cancelRequestBtn" type="button" class="secondary-btn">Cancelar</button>
+              <button type="submit" class="request-btn">Generar orden</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="orders-panel" aria-label="Órdenes de servicio">
+          <h3>Órdenes de servicio</h3>
+          <ul id="ordersList" class="orders-list"></ul>
+        </section>
+
+        <button id="logoutBtn" class="secondary-btn" type="button">Cerrar sesión</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
